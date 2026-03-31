@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Summers — AI-Powered College Counseling</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>☀️</text></svg>">
+</head>
+<body>
+  <!-- Decorative Blobs -->
+  <div class="blob-1"></div>
+  <div class="blob-2"></div>
+  <div class="blob-3"></div>
+
+  <!-- ============================================================
+       ONBOARDING OVERLAY
+       ============================================================ -->
+  <div class="onboarding-overlay" id="onboarding">
+    <div class="onboarding-container">
+      <div class="onboarding-header">
+        <div class="logo-sun">☀️</div>
+        <h1>three summers</h1>
+        <p>Your AI-powered college counselor</p>
+      </div>
+
+      <div class="ob-progress">
+        <div class="ob-progress-bar"><div class="ob-progress-fill" id="obProgressFill" style="width: 0%"></div></div>
+        <span class="ob-progress-text" id="obProgressText">0 / 15</span>
+      </div>
+
+      <div class="onboarding-chat" id="onboardingChat">
+        <div class="onboarding-messages" id="obMessages"></div>
+      </div>
+
+      <div class="onboarding-input-area" id="obInputArea">
+        <div class="ob-input-row" id="obInputRow"></div>
+      </div>
+
+      <!-- Loading screen -->
+      <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+        <h2>Building your personalized plan...</h2>
+        <p>Analyzing your profile and finding the best programs for you</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SIDEBAR
+       ============================================================ -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-sun">☀️</div>
+      <span class="logo-text">three summers</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-page="dashboard"><span class="nav-icon">📊</span> Dashboard</div>
+      <div class="nav-item" data-page="chat"><span class="nav-icon">💬</span> Chat with Summer</div>
+      <div class="nav-item" data-page="plan"><span class="nav-icon">📋</span> My Plan</div>
+      <div class="nav-item" data-page="profile"><span class="nav-icon">📝</span> Application Profile</div>
+      <div class="nav-item" data-page="probability"><span class="nav-icon">📈</span> Probability Score</div>
+      <div class="nav-item" data-page="schedule"><span class="nav-icon">📅</span> Schedule</div>
+      <div class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> Settings</div>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+       MOBILE NAV
+       ============================================================ -->
+  <div class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <div class="mobile-nav-item active" data-page="dashboard"><span class="nav-icon">📊</span>Home</div>
+      <div class="mobile-nav-item" data-page="chat"><span class="nav-icon">💬</span>Chat</div>
+      <div class="mobile-nav-item" data-page="plan"><span class="nav-icon">📋</span>Plan</div>
+      <div class="mobile-nav-item" data-page="profile"><span class="nav-icon">📝</span>Profile</div>
+      <div class="mobile-nav-item" data-page="schedule"><span class="nav-icon">📅</span>Schedule</div>
+      <div class="mobile-nav-item" data-page="settings"><span class="nav-icon">⚙️</span>More</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <div class="main-content" id="mainContent">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="dashboard-welcome">
+        <h1 id="welcomeMsg">Welcome back! 🌟</h1>
+        <p>Here's your college journey at a glance</p>
+      </div>
+
+      <div class="summary-cards">
+        <!-- Plan Progress -->
+        <div class="summary-card">
+          <div class="card-header">
+            <h3>Plan Progress</h3>
+            <div class="card-icon teal">📋</div>
+          </div>
+          <div class="progress-ring-container">
+            <div class="progress-ring">
+              <svg width="80" height="80">
+                <circle class="bg" cx="40" cy="40" r="34"></circle>
+                <circle class="fg" id="progressRing" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
+              </svg>
+              <div class="ring-text" id="progressPercent">0%</div>
+            </div>
+            <div class="progress-info">
+              <div class="stat-number" id="progressCount">0 of 0 activities</div>
+              <p>Keep going! You're making great progress.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Probability Score -->
+        <div class="summary-card">
+          <div class="card-header">
+            <h3>Probability Score</h3>
+            <div class="card-icon coral">📈</div>
+          </div>
+          <div class="score-comparison">
+            <div class="score-before">
+              <div class="score-label">Before</div>
+              <div class="score-value" id="scoreBefore">--</div>
+            </div>
+            <div class="score-arrow">→</div>
+            <div class="score-after">
+              <div class="score-label">After</div>
+              <div class="score-value" id="scoreAfter">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Deadlines -->
+        <div class="summary-card">
+          <div class="card-header">
+            <h3>Upcoming Deadlines</h3>
+            <div class="card-icon gold">⏰</div>
+          </div>
+          <div class="deadline-list" id="deadlineList"></div>
+        </div>
+
+        <!-- Current Streak -->
+        <div class="summary-card">
+          <div class="card-header">
+            <h3>Current Streak</h3>
+            <div class="card-icon navy">🔥</div>
+          </div>
+          <div class="streak-display">
+            <div class="streak-number" id="streakNumber">1</div>
+            <div class="streak-label">day active</div>
+            <div class="streak-dots" id="streakDots"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Chat -->
+      <div class="quick-chat">
+        <h3>Quick Chat with Summer</h3>
+        <div class="quick-chat-row">
+          <input type="text" id="quickChatInput" placeholder="Ask Summer anything about your college journey...">
+          <button id="quickChatBtn">Ask Summer</button>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-glance">
+        <h3>Your Plan at a Glance</h3>
+        <div class="timeline-bar" id="timelineBar"></div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="page" id="page-chat">
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="chat-avatar">S</div>
+          <div class="chat-header-info">
+            <h2>Summer</h2>
+            <p>Your AI College Counselor</p>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="typing-indicator" id="typingIndicator">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="chat-input-bar">
+          <input type="text" id="chatInput" placeholder="Type a message to Summer...">
+          <button id="chatSendBtn">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY PLAN -->
+    <div class="page" id="page-plan">
+      <div class="plan-header">
+        <h1>My Plan</h1>
+        <p>Your personalized roadmap to college success</p>
+      </div>
+      <div id="planSections"></div>
+    </div>
+
+    <!-- APPLICATION PROFILE -->
+    <div class="page" id="page-profile">
+      <div class="profile-header">
+        <div>
+          <h1>Application Profile</h1>
+          <p>Your Common App 10-Activity List</p>
+        </div>
+        <div class="profile-actions">
+          <button class="btn-primary" id="exportPdfBtn">Export to PDF</button>
+          <button class="btn-outline" id="copyClipboardBtn">Copy to Clipboard</button>
+          <button class="btn-gold" id="autoFillBtn">Auto-fill from Plan</button>
+        </div>
+      </div>
+      <div class="activity-list" id="activityList"></div>
+    </div>
+
+    <!-- PROBABILITY SCORE -->
+    <div class="page" id="page-probability">
+      <div class="probability-header">
+        <h1>Admission Probability</h1>
+        <p>See how Three Summers improves your chances</p>
+      </div>
+      <div class="probability-cards" id="probabilityCards"></div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="page" id="page-schedule">
+      <div class="schedule-header">
+        <h1>Weekly Schedule</h1>
+      </div>
+      <div class="schedule-grid-wrapper">
+        <div class="schedule-grid" id="scheduleGrid"></div>
+        <div class="schedule-legend">
+          <div class="legend-item"><div class="legend-dot school"></div> School</div>
+          <div class="legend-item"><div class="legend-dot recommended"></div> Three Summers</div>
+          <div class="legend-item"><div class="legend-dot extracurricular"></div> Extracurriculars</div>
+          <div class="legend-item"><div class="legend-dot study"></div> Study Time</div>
+          <div class="legend-item"><div class="legend-dot free"></div> Free Time</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="settings-header">
+        <h1>Settings</h1>
+      </div>
+      <div class="settings-sections">
+        <div class="settings-section">
+          <h3>Profile</h3>
+          <div class="setting-row">
+            <div class="setting-info"><h4>Display Name</h4><p>How Summer addresses you</p></div>
+            <input type="text" id="settingsName" placeholder="Your name">
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Notifications</h3>
+          <div class="setting-row">
+            <div class="setting-info"><h4>Deadline Reminders</h4><p>Get notified about upcoming deadlines</p></div>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><h4>Weekly Plan Updates</h4><p>Summary of your progress each week</p></div>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><h4>New Program Alerts</h4><p>Programs matching your profile</p></div>
+            <label class="toggle"><input type="checkbox"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Path After High School</h3>
+          <div class="path-buttons" id="pathButtons">
+            <button class="path-btn" data-path="College">College</button>
+            <button class="path-btn" data-path="Trade School">Trade School</button>
+            <button class="path-btn" data-path="Workforce">Workforce</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Subscription</h3>
+          <div class="subscription-card">
+            <div class="sub-info">
+              <h4>Monthly Plan</h4>
+              <p>Full access to all features</p>
+            </div>
+            <div class="sub-price">$10.99/mo</div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Account</h3>
+          <div class="setting-row">
+            <div class="setting-info"><h4>Delete Account</h4><p>Permanently delete your account and all data</p></div>
+            <button class="btn-danger" id="deleteAccountBtn">Delete Account</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>About Three Summers</h3>
+          <p style="color: var(--ts-body-text); line-height: 1.6;">Three Summers is an AI-powered college counseling platform that creates personalized plans for students navigating their path after high school. Our mission is to make expert college counseling accessible to every student, regardless of background. Version 1.0.0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL for Schedule -->
+  <div class="modal-overlay" id="scheduleModal">
+    <div class="modal-box">
+      <h3>Add Activity Block</h3>
+      <div class="modal-field">
+        <label>Activity Name</label>
+        <input type="text" id="modalBlockName" placeholder="e.g., Math Tutoring">
+      </div>
+      <div class="modal-field">
+        <label>Category</label>
+        <select id="modalBlockType">
+          <option value="recommended">Three Summers Activity</option>
+          <option value="extracurricular">Extracurricular</option>
+          <option value="study">Study / Homework</option>
+          <option value="free">Free Time</option>
+        </select>
+      </div>
+      <div class="modal-buttons">
+        <button class="btn-outline" id="modalCancel">Cancel</button>
+        <button class="btn-primary" id="modalSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
